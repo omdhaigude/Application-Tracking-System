@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATS Resume Analyzer</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="background-blobs">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <header class="navbar glass">
+    <div class="brand">
+      <div class="brand-icon">📄</div>
+      <div>
+        <h1>ATS Resume Analyzer</h1>
+        <p>Smart resume matching for modern hiring</p>
+      </div>
+    </div>
+    <button class="nav-btn">Dashboard</button>
+  </header>
+
+  <main class="container">
+    <section class="hero fade-up">
+      <div class="hero-badge">AI-Powered Resume Matching</div>
+      <h2>Optimize Your Resume For Any Job Description</h2>
+      <p>
+        Upload your resume, paste the job description, and get ATS score,
+        keyword match analysis, and actionable suggestions.
+      </p>
+    </section>
+
+    <section class="main-grid">
+      <div class="card glass fade-left">
+        <div class="card-header">
+          <div class="icon-box cyan">⬆</div>
+          <div>
+            <h3>Upload Resume</h3>
+            <p>Supported formats: PDF, DOCX</p>
+          </div>
+        </div>
+
+        <div class="upload-box" id="uploadBox">
+          <p class="upload-title">Drag & drop your resume here</p>
+          <p class="upload-subtitle">or click below to browse files</p>
+
+          <input type="file" id="resumeInput" accept=".pdf,.doc,.docx" hidden />
+          <button class="primary-btn" id="chooseFileBtn">Choose Resume</button>
+
+          <div class="file-name" id="fileName">No file selected</div>
+        </div>
+      </div>
+
+      <div class="card glass fade-right">
+        <div class="card-header">
+          <div class="icon-box purple">💼</div>
+          <div>
+            <h3>Job Description</h3>
+            <p>Paste the role requirements here</p>
+          </div>
+        </div>
+
+        <textarea
+          id="jobDescription"
+          rows="12"
+          placeholder="Paste job description here..."
+        ></textarea>
+
+        <button class="analyze-btn" id="analyzeBtn">Analyze Resume</button>
+      </div>
+    </section>
+
+    <section class="results glass hidden" id="resultsSection">
+      <div class="results-header">
+        <h3>Analysis Result</h3>
+        <p>Resume evaluation summary</p>
+      </div>
+
+      <div class="score-wrap">
+  <div class="score-top">
+    <span>ATS Score</span>
+    <strong id="scoreValue">0%</strong>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="score-label" id="scoreLabel">-</div>
+</div>
+
+<div class="metrics-grid">
+  <div class="metric-card">
+    <h4>Semantic Score</h4>
+    <p id="similarityScore">0%</p>
+  </div>
+
+  <div class="metric-card">
+    <h4>Keyword Match</h4>
+    <p id="keywordScore">0%</p>
+  </div>
+</div>
+
+      <div class="results-grid">
+        <div class="result-card matched">
+          <h4>Matched Keywords</h4>
+          <div class="tags" id="matchedKeywords"></div>
+        </div>
+
+        <div class="result-card missing">
+          <h4>Missing Keywords</h4>
+          <div class="tags" id="missingKeywords"></div>
+        </div>
+
+        <div class="result-card suggestions">
+          <h4>Suggestions</h4>
+          <ul id="suggestionsList"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
